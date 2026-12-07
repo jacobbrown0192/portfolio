@@ -43,7 +43,7 @@ export const SkillsPage = ({}) => {
           <IconListWithToolTip iconList={backendSkills} />
         </SkillsSection>
         <SkillsSection>
-          <SkillsHeader>Tools & Platforms & More</SkillsHeader>
+          <SkillsHeader>Tools, Platforms & More</SkillsHeader>
           <IconListWithToolTip iconList={otherSkills} />
         </SkillsSection>
       </Stack>

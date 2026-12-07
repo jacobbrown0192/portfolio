@@ -4,7 +4,7 @@ export const projects: ProjectCardProps[] = [
   {
     title: "Legends of Runeterra Expedition Assistant",
     description:
-      "Destop application to help players draft decks in the digitial trading card game Legends of Runeterra, built for a hackathon",
+      "Desktop application, built for a hackathon, that helps players draft decks in the digital trading card game Legends of Runeterra.",
     image: "./LoRExpeditionAssistantCropped.png",
     technologies: ["logos:javascript", "logos:electron", "logos:react"],
     codeUrl:
@@ -13,7 +13,7 @@ export const projects: ProjectCardProps[] = [
   {
     title: "Ludum Dare 38 Game Jam",
     description:
-      "Game made for the Ludum Dare 38 Game Jam, Wave shooter built in Unity in 72 hours",
+      "Wave shooter built in Unity in 72 hours for the Ludum Dare 38 Game Jam.",
     image: "./LudumDare38.png",
     technologies: ["mdi:unity"],
     url: "https://ldjam.com/events/ludum-dare/38/yet-another-zombie-wave-shooter",
@@ -22,7 +22,7 @@ export const projects: ProjectCardProps[] = [
   {
     title: "Wedding Website",
     description:
-      "Wedding website built from scratch using a MERN stack and deployed on AWS. Site includes an RSVP feature that requires a secret passphrase to RSVP, all of which is managed through a hidden admin panel. Also includes a guest support chat and song request feature.",
+      "Wedding website built from scratch using a MERN stack and deployed on AWS. The site includes a passphrase-protected RSVP feature managed through a hidden admin panel, as well as guest support chat and song requests.",
     image: "./wedding-website.png",
     technologies: [
       "logos:javascript",

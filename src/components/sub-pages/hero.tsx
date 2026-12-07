@@ -30,7 +30,7 @@ export const HeroPage = ({}) => {
           }}
         >
           <Image
-            src="/headshot2020.jpg"
+            src="/headshot2026.jpg"
             alt="Jacob Brown"
             borderRadius="image"
             width="400px"

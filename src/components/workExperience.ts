@@ -9,7 +9,7 @@ export const workExperiences: WorkExperienceData[] = [
     startYear: 2021,
     endYear: 2023,
     description:
-      "Led Pay, Pooling, Equity, and Taxes Teams which managed equity dividends/retains, handled tax returns, and processed payments of $10B+ a year.",
+      "Led Pay, Pooling, Equity, and Taxes Teams which managed equity dividends/retains, handled tax returns, and processed over $10B in payments a year.",
     technologies: [
       "logos:typescript-icon",
       "logos:react",
@@ -28,7 +28,7 @@ export const workExperiences: WorkExperienceData[] = [
     startYear: 2019,
     endYear: 2021,
     description:
-      "Led the engineering and product development of expertise management and project planning platform for engineering organizations of 1000+",
+      "Led the engineering and product development of an expertise management and project planning platform for engineering organizations of 1,000+ people.",
     technologies: [
       "logos:typescript-icon",
       "logos:react",
@@ -46,7 +46,7 @@ export const workExperiences: WorkExperienceData[] = [
     startYear: 2018,
     endYear: 2019,
     description:
-      "Led the engineering team to develop a design collaboration and review platform for large engineering design teams",
+      "Led the engineering team to develop a design collaboration and review platform for large engineering design teams.",
     technologies: [
       "logos:python",
       "devicon:flask",
@@ -63,7 +63,7 @@ export const workExperiences: WorkExperienceData[] = [
     startYear: 2017,
     endYear: 2018,
     description:
-      "Developed fraud detection experiments and implement fraud detection analytics",
+      "Developed fraud detection experiments and implemented fraud detection analytics.",
     technologies: ["logos:java", "logos:python", "logos:postgresql"],
   },
   {
@@ -74,7 +74,7 @@ export const workExperiences: WorkExperienceData[] = [
     startYear: 2015,
     endYear: 2017,
     description:
-      "Led team to develop, support, and deploy SaaS Network Operations product to monitor networks of 1000s of devices in large-scale networks such as hospitals and major cities.",
+      "Led a team to develop, support, and deploy a SaaS network operations product that monitors networks of thousands of devices in large-scale networks such as hospitals and major cities.",
     technologies: [
       "logos:javascript",
       "logos:java",

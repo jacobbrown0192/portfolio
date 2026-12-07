@@ -18,25 +18,24 @@ export const AboutPage = ({}) => {
         <GridItem>
           <Text>Hi there! I&apos;m Jacob Brown.</Text>
           <Text>
-            I&apos;m passionate about solving problems to create great products
-            leveraging my skills as a software developer and designer. I have
-            been designing, developing, and deploying software for over 10 years
-            helping to{" "}
+            I&apos;m passionate about solving problems and creating great
+            products by leveraging my skills as a software developer and
+            designer. I have been designing, developing, and deploying software
+            for over 10 years, helping to{" "}
             <Link variant={"bodyLink"} href="https://www.colabsoftware.com/">
               bring software design practices to traditional engineering
             </Link>
             ,{" "}
             <Link variant={"bodyLink"} href="https://verafin.com/">
-              {" "}
               fight crime
             </Link>
             , and{" "}
             <Link variant={"bodyLink"} href="https://www.milkmoovement.com/">
               get milk to the right place at the right time
             </Link>
-            . One thing I learned while working these positions is that I enjoy
-            and excel at leading teams to success. coordinating with
-            stakeholders and mentoring developers to be the best they can be. I
+            . One thing I learned in these positions is that I enjoy and excel
+            at leading teams to success, coordinating with stakeholders, and
+            mentoring developers to be the best they can be. I
             also love learning and tinkering with new technologies and working
             on interesting challenges. If you ever want to bounce ideas off of
             me or just chat, reach out and say hello!
