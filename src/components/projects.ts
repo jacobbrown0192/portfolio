@@ -7,8 +7,6 @@ export const projects: ProjectCardProps[] = [
       "Desktop application, built for a hackathon, that helps players draft decks in the digital trading card game Legends of Runeterra.",
     image: "./LoRExpeditionAssistantCropped.png",
     technologies: ["logos:javascript", "logos:electron", "logos:react"],
-    codeUrl:
-      "https://github.com/Saltwater-Giants/Legends-of-Runeterra-Expedition-Assistant",
   },
   {
     title: "Ludum Dare 38 Game Jam",

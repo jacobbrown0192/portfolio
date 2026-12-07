@@ -20,7 +20,7 @@ export const NavItem = ({
     <Flex flexDirection={"column"}>
       <Link
         variant={"navItem"}
-        data-peer
+        className="peer"
         href={href}
         onClick={(e) => {
           e.preventDefault();

@@ -2,6 +2,26 @@ import { WorkExperienceData } from "@components/components/workExperienceAccordi
 
 export const workExperiences: WorkExperienceData[] = [
   {
+    title: "Software Engineering Lead",
+    company: "Uptime.com",
+    companyLogo: "/uptime-logo.svg",
+    companyUrl: "https://uptime.com/",
+    startYear: 2023,
+    endYear: 2026,
+    description:
+      "Led the Core Application team, a distributed team of 4–6 engineers, setting technical direction and later taking on engineering management responsibilities across the department. Migrated the frontend from Django templates to React and designed a zero-knowledge secrets vault microservice.",
+    technologies: [
+      "logos:typescript-icon",
+      "logos:react",
+      "logos:python",
+      "devicon-plain:django-wordmark",
+      "logos:graphql",
+      "logos:postgresql",
+      "logos:aws-dynamodb",
+      "logos:aws-lambda",
+    ],
+  },
+  {
     title: "Software Engineering Team Lead",
     company: "Milk Moovement",
     companyLogo: "/milk-moovement-logo.png",

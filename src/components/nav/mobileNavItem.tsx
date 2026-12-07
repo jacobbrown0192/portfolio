@@ -19,7 +19,7 @@ export const MobileNavItem = ({
     <Flex flexDirection={"column"}>
       <Link
         variant={"mobileNavItem"}
-        data-peer
+        className="peer"
         href={href}
         onClick={(e) => {
           e.preventDefault();

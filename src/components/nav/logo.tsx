@@ -1,6 +1,5 @@
-import { Box, BoxProps, Link } from "@chakra-ui/react";
+import { Box, BoxProps, Image, Link } from "@chakra-ui/react";
 import { scrollTo } from "@components/components/nav/navUtils";
-import { Image } from "@chakra-ui/image";
 
 export const Logo = (props: BoxProps) => {
   return (

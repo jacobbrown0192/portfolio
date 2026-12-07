@@ -1,4 +1,4 @@
-import { Box, BoxProps, Divider } from "@chakra-ui/react";
+import { Box, BoxProps, Separator } from "@chakra-ui/react";
 import { IconList } from "@components/components/iconList";
 import { socialsData } from "@components/components/socialsData";
 
@@ -13,7 +13,11 @@ export const Socials = (props: BoxProps) => {
       {...props}
     >
       <IconList alignItems={"center"} pb={2} iconList={socialsData} />
-      <Divider variant={"socialsLine"} orientation={"vertical"} height="90px" />
+      <Separator
+        variant={"socialsLine"}
+        orientation={"vertical"}
+        height="90px"
+      />
     </Box>
   );
 };

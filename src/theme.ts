@@ -1,302 +1,416 @@
-import { defineStyleConfig, extendTheme } from "@chakra-ui/react";
+import {
+  createSystem,
+  defaultConfig,
+  defineConfig,
+  defineRecipe,
+  defineSlotRecipe,
+} from "@chakra-ui/react";
 
 const colors = {
-  primary: "#0088EE", //6cbbfe
-  secondary: "#8377D1",
-  tertiary: "#FFEAD2",
+  primary: { value: "#0088EE" }, //6cbbfe
+  secondary: { value: "#8377D1" },
+  tertiary: { value: "#FFEAD2" },
 
-  background: "#FFEAD2",
-  backgroundDark: "#16293D",
+  background: { value: "#FFEAD2" },
+  backgroundDark: { value: "#16293D" },
 
-  offColorBackground: "#FFE2C2",
-  offColorBackgroundDark: "#1F3A56",
-  offColorBackgroundDark2: "#244262",
+  offColorBackground: { value: "#FFE2C2" },
+  offColorBackgroundDark: { value: "#1F3A56" },
+  offColorBackgroundDark2: { value: "#244262" },
 
-  navBorderColor: "#FFE2C2",
+  navBorderColor: { value: "#FFE2C2" },
 
-  heading: "#000000",
-  h2: "#000000",
-  text: "#000000",
-  textDark: "#CBD5E0",
-  iconDark: "#CBD5E0",
-  buttonShadow: "#0366d64d",
+  heading: { value: "#000000" },
+  h2: { value: "#000000" },
+  text: { value: "#000000" },
+  textDark: { value: "#CBD5E0" },
+  iconDark: { value: "#CBD5E0" },
+  buttonShadow: { value: "#0366d64d" },
 };
 
-const SkillIcon = defineStyleConfig({
-  baseStyle: {
+// Chakra v2's system font stack (v3 defaults to Inter).
+const systemFont =
+  '-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"';
+
+const skillIcon = defineRecipe({
+  className: "skill-icon",
+  base: {
     height: "12",
     width: "12",
     borderRadius: "md",
     padding: "0.5rem",
-    // boxShadow="#0088ee40 0px 2px 4px, #0088ee30 0px 7px 13px -3px, #0088ee20 0px -3px 0px inset;"
     boxShadow: "0 4px 6px -1px #0088ee80,0 2px 4px -2px #0088ee60",
-    // boxShadow="#0088ee50 0px 4px 12px;"
     _dark: {
       bg: "offColorBackgroundDark2",
     },
   },
 });
 
-const NavHighlight = defineStyleConfig({
-  baseStyle: {
+const navHighlight = defineRecipe({
+  className: "nav-highlight",
+  base: {
     height: "5px",
     bg: "transparent",
     borderRadius: "full",
     _peerHover: {
       bg: "primary",
-      transition: "all 1.5s ease;",
+      transition: "all 1.5s ease",
     },
   },
 });
 
-const Divider = defineStyleConfig({
+const separator = defineRecipe({
   variants: {
-    pageHeading: {
-      borderWidth: "4px",
-      borderStyle: "solid",
-      borderColor: "secondary",
-      alignSelf: "center",
-      borderRadius: "lg",
-    },
-    socialsLine: {
-      borderWidth: "4px",
-      borderStyle: "solid",
-      borderColor: "text",
-      width: "fit-content",
-      mx: "auto",
-      _dark: {
-        borderColor: "textDark",
+    variant: {
+      pageHeading: {
+        "--separator-thickness": "4px",
+        borderWidth: "4px",
+        borderStyle: "solid",
+        borderColor: "secondary",
+        alignSelf: "center",
+        borderRadius: "lg",
+        opacity: 0.6,
       },
-    },
-  },
-});
-
-const Icon = defineStyleConfig({
-  baseStyle: {
-    boxSize: 8,
-  },
-});
-
-const Card = defineStyleConfig({
-  variants: {
-    project: {
-      // @ts-ignore
-      container: {
-        maxW: "300px",
-        minH: "400px",
-        bg: "offColorBackground",
+      socialsLine: {
+        "--separator-thickness": "4px",
+        borderWidth: "4px",
+        borderStyle: "solid",
+        borderColor: "text",
+        width: "fit-content",
+        mx: "auto",
+        opacity: 0.6,
         _dark: {
-          bg: "offColorBackgroundDark",
+          borderColor: "textDark",
         },
       },
-      footer: {
-        display: "grid",
-        gridTemplateColumns: "1fr",
-        rowGap: 4,
-        pt: 0,
+    },
+  },
+});
+
+const icon = defineRecipe({
+  base: {
+    boxSize: "8",
+  },
+});
+
+const card = defineSlotRecipe({
+  slots: ["root", "header", "body", "footer", "title", "description"],
+  variants: {
+    variant: {
+      project: {
+        root: {
+          "--card-padding": "spacing.5",
+          maxW: "300px",
+          minH: "400px",
+          color: "text",
+          bg: "offColorBackground",
+          _dark: {
+            color: "textDark",
+            bg: "offColorBackgroundDark",
+          },
+        },
+        footer: {
+          display: "grid",
+          gridTemplateColumns: "1fr",
+          rowGap: "4",
+          pt: "0",
+        },
       },
     },
   },
 });
 
-const Link = defineStyleConfig({
-  baseStyle: {
+const linkHover = {
+  textDecoration: "underline",
+  textUnderlineOffset: "auto",
+  textDecorationColor: "currentColor",
+};
+
+const link = defineRecipe({
+  base: {
+    // v2 links were plain inline anchors so they wrap inside paragraphs.
+    display: "inline",
     color: "text",
+    transitionProperty: "common",
+    transitionDuration: "fast",
+    transitionTimingFunction: "ease-out",
+    _hover: linkHover,
     _dark: {
       color: "textDark",
     },
   },
   variants: {
-    socials: {
-      display: "block",
-      width: "fit-content",
-      _hover: {
-        color: "primary",
+    variant: {
+      plain: {
+        color: "text",
+        _hover: linkHover,
         _dark: {
-          color: "primary",
+          color: "textDark",
         },
       },
-    },
-    mobileSocials: {
-      h: "8",
-      _hover: {
-        color: "primary",
-        _dark: {
+      socials: {
+        display: "block",
+        width: "fit-content",
+        _hover: {
           color: "primary",
+          _dark: {
+            color: "primary",
+          },
         },
       },
-    },
-    projectLink: {
-      display: "block",
-      width: "fit-content",
-      color: "black",
-      _hover: {
-        color: "primary",
-        _dark: {
+      mobileSocials: {
+        h: "8",
+        _hover: {
           color: "primary",
+          _dark: {
+            color: "primary",
+          },
         },
       },
-      _dark: {
-        color: "secondary",
-      },
-    },
-    bodyLink: {
-      color: "primary",
-      textDecoration: "underline",
-      _dark: {
-        color: "primary",
-      },
-      _hover: {
-        color: "secondary",
+      projectLink: {
+        display: "block",
+        width: "fit-content",
+        color: "black",
+        _hover: {
+          color: "primary",
+          _dark: {
+            color: "primary",
+          },
+        },
         _dark: {
           color: "secondary",
         },
       },
-    },
-    navItem: {
-      color: "black",
-      py: "6",
-      px: "6",
-      fontWeight: "semibold",
-      alignSelf: "center",
-      _hover: {
-        textDecoration: "none",
-        // color: "black",
-        // _dark: {
-        //   color: "white",
-        // },
+      bodyLink: {
+        color: "primary",
+        textDecoration: "underline",
+        _dark: {
+          color: "primary",
+        },
+        _hover: {
+          color: "secondary",
+          _dark: {
+            color: "secondary",
+          },
+        },
       },
-    },
-    mobileNavItem: {
-      color: "black",
-      px: "6",
-      pt: "4",
-      pb: "3",
-      fontWeight: "semibold",
-      _dark: {
-        color: "white",
-      },
-      _hover: {
-        textDecoration: "none",
+      navItem: {
         color: "black",
+        py: "6",
+        px: "6",
+        fontWeight: "semibold",
+        alignSelf: "center",
+        _hover: {
+          textDecoration: "none",
+        },
+      },
+      mobileNavItem: {
+        color: "black",
+        px: "6",
+        pt: "4",
+        pb: "3",
+        fontWeight: "semibold",
         _dark: {
           color: "white",
         },
-      },
-    },
-  },
-});
-
-const Accordion = defineStyleConfig({
-  variants: {
-    experience: {
-      root: {
-        display: "flex",
-        flexDirection: "column",
-        gap: "4",
-      },
-      container: {
-        border: "0",
-      },
-      button: {
-        borderRadius: "3",
-        bg: "primary",
-        // my: "4",
         _hover: {
-          bg: "primary",
-        },
-        _dark: {
-          color: "iconDark",
-        },
-      },
-      panel: {
-        my: "4",
-        borderRadius: "3",
-        bg: "offColorBackground",
-        _dark: {
-          bg: "offColorBackgroundDark",
+          textDecoration: "none",
+          color: "black",
+          _dark: {
+            color: "white",
+          },
         },
       },
     },
   },
 });
 
-const Button = defineStyleConfig({
+const accordion = defineSlotRecipe({
+  slots: [
+    "root",
+    "item",
+    "itemTrigger",
+    "itemContent",
+    "itemIndicator",
+    "itemBody",
+  ],
   variants: {
-    hamburger: {
-      bg: "offColorBackground",
-      width: "fit-content",
-      p: "2",
-      _hover: {
-        boxShadow: "var(--chakra-colors-buttonShadow) 0px 0px 0px 3px;",
-      },
-      _dark: {
-        bg: "offColorBackgroundDark",
-        color: "textDark",
-      },
-    },
-    colorMode: {
-      bg: "offColorBackground",
-      width: "fit-content",
-      padding: "2",
-      h: "auto",
-      _hover: {
-        boxShadow: "var(--chakra-colors-buttonShadow) 0px 0px 0px 3px;",
-      },
-      _dark: {
-        bg: "offColorBackgroundDark",
-        color: "textDark",
+    variant: {
+      experience: {
+        root: {
+          "--accordion-radius": "0",
+          display: "flex",
+          flexDirection: "column",
+          gap: "4",
+        },
+        item: {
+          border: "0",
+        },
+        itemTrigger: {
+          px: "4",
+          gap: "0",
+          fontWeight: "normal",
+          cursor: "pointer",
+          bg: "primary",
+          _hover: {
+            bg: "primary",
+          },
+          _dark: {
+            color: "iconDark",
+          },
+        },
+        itemIndicator: {
+          color: "inherit",
+        },
+        itemContent: {
+          my: "4",
+          bg: "offColorBackground",
+          _dark: {
+            bg: "offColorBackgroundDark",
+          },
+        },
+        itemBody: {
+          pt: "2",
+          px: "4",
+          pb: "5",
+        },
       },
     },
   },
 });
 
-const Text = defineStyleConfig({
-  baseStyle: {
-    color: "text",
-    _dark: {
-      color: "textDark",
-    },
+const buttonVariantBase = {
+  // v3's button sizes child svgs (`_icon`) at the same specificity as the
+  // icon recipe, so pin v2's 32px icon size here.
+  _icon: {
+    boxSize: "8",
   },
-});
-
-const Heading = Text;
-
-const Tooltip = defineStyleConfig({
-  baseStyle: {
+  bg: "offColorBackground",
+  color: "inherit",
+  borderWidth: "0",
+  width: "fit-content",
+  minW: "10",
+  borderRadius: "md",
+  _hover: {
+    boxShadow: "{colors.buttonShadow} 0px 0px 0px 3px",
+  },
+  _dark: {
+    bg: "offColorBackgroundDark",
     color: "textDark",
-    _dark: {
-      color: "text",
+  },
+};
+
+const button = defineRecipe({
+  variants: {
+    variant: {
+      hamburger: {
+        ...buttonVariantBase,
+        p: "2",
+      },
+      colorMode: {
+        ...buttonVariantBase,
+        padding: "2",
+        h: "auto",
+      },
     },
   },
 });
 
-export const theme = extendTheme({
-  colors: colors,
-  radii: {
-    image: "3rem",
+const heading = defineRecipe({
+  base: {
+    // v2 headings were bold with a tighter line height.
+    fontWeight: "bold",
   },
-  fontSizes: {
-    0: "12px",
-    1: "14px",
-    2: "16px",
-    3: "20px",
-    4: "24px",
-    5: "32px",
-    6: "48px",
-    7: "64px",
-  },
-  components: {
-    SkillIcon,
-    NavHighlight,
-    Divider,
-    Icon,
-    Card,
-    Link,
-    Accordion,
-    Button,
-    Text,
-    Heading,
-    Tooltip,
+  variants: {
+    size: {
+      // v3's default size applies textStyle "xl" (fixed 1.75rem line height),
+      // which overlaps when fontSize is overridden. Use v2's relative 1.2.
+      xl: { textStyle: "unset", lineHeight: "1.2" },
+    },
   },
 });
+
+const tooltip = defineSlotRecipe({
+  slots: ["trigger", "arrow", "arrowTip", "positioner", "content"],
+  base: {
+    content: {
+      // v2 tooltip palette: gray.700 / gray.300
+      "--tooltip-bg": "#2D3748",
+      color: "textDark",
+      borderRadius: "md",
+      fontSize: "sm",
+      textStyle: "sm",
+      px: "8px",
+      py: "8px",
+      _dark: {
+        "--tooltip-bg": "#CBD5E0",
+        color: "text",
+      },
+    },
+  },
+});
+
+const config = defineConfig({
+  globalCss: {
+    // `_dark` resolves to ".dark &", and next-themes puts `.dark` on <html>,
+    // so these must target body rather than html itself.
+    body: {
+      color: "text",
+      bg: "background",
+      _dark: {
+        color: "textDark",
+        bg: "backgroundDark",
+      },
+    },
+    "html, body": {
+      maxWidth: "100vw",
+      overflowX: "hidden",
+    },
+  },
+  theme: {
+    // Chakra v2 breakpoints, so the responsive layout is unchanged.
+    breakpoints: {
+      sm: "30em",
+      md: "48em",
+      lg: "62em",
+      xl: "80em",
+      "2xl": "96em",
+    },
+    tokens: {
+      colors,
+      fonts: {
+        heading: { value: systemFont },
+        body: { value: systemFont },
+      },
+      radii: {
+        image: { value: "3rem" },
+      },
+      fontSizes: {
+        "0": { value: "12px" },
+        "1": { value: "14px" },
+        "2": { value: "16px" },
+        "3": { value: "20px" },
+        "4": { value: "24px" },
+        "5": { value: "32px" },
+        "6": { value: "48px" },
+        "7": { value: "64px" },
+      },
+    },
+    recipes: {
+      skillIcon,
+      navHighlight,
+      separator,
+      icon,
+      link,
+      button,
+      heading,
+    },
+    slotRecipes: {
+      card,
+      accordion,
+      tooltip,
+    },
+  },
+});
+
+export const system = createSystem(defaultConfig, config);

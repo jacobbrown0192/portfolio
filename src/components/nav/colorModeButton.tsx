@@ -1,8 +1,9 @@
 import { Button, ButtonProps, Icon } from "@chakra-ui/react";
 import { Icon as Iconify } from "@iconify/react";
+import { ColorMode } from "@components/components/ui/color-mode";
 
 interface ColorModeButtonProps extends ButtonProps {
-  colorMode: "light" | "dark";
+  colorMode: ColorMode;
   onClick: () => void;
 }
 
@@ -17,10 +18,8 @@ export const ColorModeButton = ({
     aria-label={"Toggle Color Mode"}
     {...props}
   >
-    {colorMode === "light" ? (
-      <Icon as={Iconify} icon={"fa6-solid:sun"} />
-    ) : (
-      <Icon as={Iconify} icon={"fa6-solid:moon"} />
-    )}
+    <Icon asChild>
+      <Iconify icon={colorMode === "light" ? "fa6-solid:sun" : "fa6-solid:moon"} />
+    </Icon>
   </Button>
 );

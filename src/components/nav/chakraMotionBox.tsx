@@ -1,7 +1,7 @@
-import { chakra, shouldForwardProp } from "@chakra-ui/react";
-import { isValidMotionProp, motion } from "framer-motion";
+import { chakra } from "@chakra-ui/react";
+import { motion } from "framer-motion";
 
-export const ChakraMotionBox = chakra(motion.div, {
-  shouldForwardProp: (prop) =>
-    isValidMotionProp(prop) || shouldForwardProp(prop),
+// `transition` is also a Chakra style prop; forward it so framer-motion gets it.
+export const ChakraMotionBox = chakra(motion.div, {}, {
+  forwardProps: ["transition"],
 });

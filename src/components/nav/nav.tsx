@@ -1,7 +1,8 @@
-import { Box, Button, useColorMode, useDisclosure } from "@chakra-ui/react";
+import { Box, Button, Icon, useDisclosure } from "@chakra-ui/react";
 import { useMotionValueEvent, useScroll } from "framer-motion";
 import { useEffect, useState } from "react";
-import { HamburgerIcon } from "@chakra-ui/icons";
+import { Icon as Iconify } from "@iconify/react";
+import { useColorMode } from "@components/components/ui/color-mode";
 import { Logo } from "@components/components/nav/logo";
 import { NavItem } from "@components/components/nav/navItem";
 import { ColorModeButton } from "@components/components/nav/colorModeButton";
@@ -11,13 +12,17 @@ import { MobileNav } from "@components/components/nav/mobileNav";
 export const Nav = ({}) => {
   const { scrollY } = useScroll({});
   const [yPosition, setYPosition] = useState(-1);
-  const { isOpen, onOpen, onClose } = useDisclosure({ defaultIsOpen: true });
+  const {
+    open: isOpen,
+    onOpen,
+    onClose,
+  } = useDisclosure({ defaultOpen: true });
   const [navLock, setNavLock] = useState(false);
   const {
-    isOpen: isMobileNavOpen,
+    open: isMobileNavOpen,
     onOpen: onMobileNavOpen,
     onClose: onMobileNavClose,
-  } = useDisclosure({ defaultIsOpen: false });
+  } = useDisclosure({ defaultOpen: false });
   const { colorMode, toggleColorMode } = useColorMode();
 
   useMotionValueEvent(scrollY, "change", (latest) => {
@@ -63,7 +68,7 @@ export const Nav = ({}) => {
       <ChakraMotionBox
         zIndex={1}
         animate={{ height: isOpen ? "100px" : 0 }}
-        transition={{ ease: "easeOut", duration: "0.5" }}
+        transition={{ ease: "easeOut", duration: 0.5 }}
         overflow={"hidden"}
         whiteSpace={"nowrap"}
         position={"fixed"}
@@ -73,11 +78,11 @@ export const Nav = ({}) => {
         display="flex"
         justifyContent="space-between"
         flexDirection={"row"}
-        boxShadow={"#2123261a 0px 10px 10px -10px;"}
+        boxShadow={"#2123261a 0px 10px 10px -10px"}
         bg={"background"}
         _dark={{
           bg: "backgroundDark",
-          boxShadow: "#dcdee11a 0px 10px 10px -10px;",
+          boxShadow: "#dcdee11a 0px 10px 10px -10px",
         }}
       >
         <Logo ml={4} />
@@ -89,7 +94,9 @@ export const Nav = ({}) => {
           my={"auto"}
           variant={"hamburger"}
         >
-          <HamburgerIcon />
+          <Icon asChild>
+            <Iconify icon={"ic:baseline-menu"} />
+          </Icon>
         </Button>
         <Box
           display={{ base: "none", md: "flex" }}

@@ -1,14 +1,7 @@
-import { Box, BoxProps, useStyleConfig } from "@chakra-ui/react";
+import { Box, BoxProps, useRecipe } from "@chakra-ui/react";
 
-interface NavItemHighlightProps extends BoxProps {
-  variant?: string;
-}
+export const NavItemHighlight = (props: BoxProps) => {
+  const recipe = useRecipe({ key: "navHighlight" });
 
-export const NavItemHighlight = ({
-  variant,
-  ...props
-}: NavItemHighlightProps) => {
-  const styles = useStyleConfig("NavHighlight", { variant });
-
-  return <Box width="auto" __css={styles} {...props} />;
+  return <Box width="auto" css={recipe()} {...props} />;
 };

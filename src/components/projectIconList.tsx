@@ -10,7 +10,9 @@ export const ProjectIconList = ({
   return (
     <HStack gap={6} flexWrap={"wrap"}>
       {iconList.map((icon, index) => (
-        <Icon as={Iconify} key={index} icon={icon} />
+        <Icon asChild key={index}>
+          <Iconify icon={icon} />
+        </Icon>
       ))}
     </HStack>
   );

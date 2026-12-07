@@ -1,10 +1,10 @@
-import { Card, CardBody, CardFooter } from "@chakra-ui/card";
-import { Image } from "@chakra-ui/image";
 import {
   ButtonGroup,
+  Card,
   Flex,
   Heading,
   Icon,
+  Image,
   Link,
   Stack,
   Text,
@@ -29,7 +29,7 @@ const ProjectCard = ({
   url,
   codeUrl,
 }: ProjectCardProps) => (
-  <Card width={{ base: "inherit", sm: "300px" }} variant={"project"}>
+  <Card.Root width={{ base: "inherit", sm: "300px" }} variant={"project"}>
     <Image
       src={image}
       h="100px"
@@ -37,28 +37,44 @@ const ProjectCard = ({
       borderTopRadius={"inherit"}
       alt={title}
     />
-    <CardBody>
+    <Card.Body>
       <Stack>
-        <Heading fontSize={4}>{title}</Heading>
-        <Text fontSize={1}>{description}</Text>
+        <Heading fontSize={"4"}>{title}</Heading>
+        <Text fontSize={"1"}>{description}</Text>
       </Stack>
-    </CardBody>
-    <CardFooter>
+    </Card.Body>
+    <Card.Footer>
       <ProjectIconList iconList={technologies} fontSize="24px" />
       <ButtonGroup justifyContent={"flex-end"} gap={4}>
         {url && (
-          <Link variant={"projectLink"} href={url} isExternal m={0}>
-            <Icon as={Iconify} icon="tabler:external-link" />
+          <Link
+            variant={"projectLink"}
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            m={0}
+          >
+            <Icon asChild>
+              <Iconify icon="tabler:external-link" />
+            </Icon>
           </Link>
         )}
         {codeUrl && (
-          <Link variant={"projectLink"} href={codeUrl} isExternal m={0}>
-            <Icon as={Iconify} icon="tabler:brand-git" />
+          <Link
+            variant={"projectLink"}
+            href={codeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            m={0}
+          >
+            <Icon asChild>
+              <Iconify icon="tabler:brand-git" />
+            </Icon>
           </Link>
         )}
       </ButtonGroup>
-    </CardFooter>
-  </Card>
+    </Card.Footer>
+  </Card.Root>
 );
 
 type ProjectListProps = {

@@ -3,13 +3,13 @@ import {
   Box,
   BoxProps,
   Icon,
+  Image,
+  Portal,
   Text,
   Tooltip,
-  useStyleConfig,
+  useRecipe,
 } from "@chakra-ui/react";
 import React, { useState } from "react";
-import { Image } from "@chakra-ui/image";
-import { forwardRef } from "@chakra-ui/system";
 
 type IconListProps = {
   iconList: IconSkillToolTip[];
@@ -35,60 +35,78 @@ const SkillTooltip = ({ label, note }: { label: string; note?: string }) => {
 interface SkillIconProps extends BoxProps {
   iconItem: IconSkillToolTip;
   setIsToolTipOpen: (isOpen: boolean) => void;
-  variant?: string;
 }
 
-const SkillIcon = forwardRef<SkillIconProps, "div">(
-  ({ iconItem, setIsToolTipOpen, variant, ...rest }, ref) => {
-    const styles = useStyleConfig("SkillIcon", { variant });
-    return (
-      <Box
-        ref={ref}
-        onMouseEnter={() => setIsToolTipOpen(true)}
-        onMouseLeave={() => setIsToolTipOpen(false)}
-        onClick={() => setIsToolTipOpen(true)}
-        __css={styles}
-        {...rest}
-      >
-        {iconItem.svg ? (
-          <Image
-            w={"32px"}
-            h={"32px"}
-            src={iconItem.svg}
-            alt={iconItem.label}
-          />
-        ) : (
-          <Icon
-            as={Iconify}
-            icon={iconItem.icon}
-            color={iconItem.color ?? "inherit"}
-            _dark={{
-              color: iconItem.color ?? "iconDark",
-            }}
-          />
-        )}
-      </Box>
-    );
-  }
-);
+const SkillIcon = ({
+  iconItem,
+  setIsToolTipOpen,
+  onMouseEnter,
+  onMouseLeave,
+  onClick,
+  ...rest
+}: SkillIconProps) => {
+  const recipe = useRecipe({ key: "skillIcon" });
+  return (
+    <Box
+      css={recipe()}
+      {...rest}
+      // Compose with the handlers Tooltip.Trigger injects via asChild.
+      onMouseEnter={(e) => {
+        onMouseEnter?.(e);
+        setIsToolTipOpen(true);
+      }}
+      onMouseLeave={(e) => {
+        onMouseLeave?.(e);
+        setIsToolTipOpen(false);
+      }}
+      onClick={(e) => {
+        onClick?.(e);
+        setIsToolTipOpen(true);
+      }}
+    >
+      {iconItem.svg ? (
+        <Image w={"32px"} h={"32px"} src={iconItem.svg} alt={iconItem.label} />
+      ) : (
+        <Icon
+          asChild
+          color={iconItem.color ?? "inherit"}
+          _dark={{
+            color: iconItem.color ?? "iconDark",
+          }}
+        >
+          <Iconify icon={iconItem.icon} />
+        </Icon>
+      )}
+    </Box>
+  );
+};
 
 function ToolTipSkillIcon(props: { iconItem: IconSkillToolTip }) {
   const [isLabelOpen, setIsToolTipOpen] = useState(false);
   return (
-    <Tooltip
-      borderRadius={"md"}
-      py={"8px"}
-      px={"8px"}
-      hasArrow
-      label={<SkillTooltip {...props.iconItem} />}
-      placement={"top"}
-      isOpen={isLabelOpen}
+    <Tooltip.Root
+      open={isLabelOpen}
+      positioning={{ placement: "top" }}
+      lazyMount
+      unmountOnExit
     >
-      <SkillIcon
-        setIsToolTipOpen={setIsToolTipOpen}
-        iconItem={props.iconItem}
-      />
-    </Tooltip>
+      <Tooltip.Trigger asChild>
+        <SkillIcon
+          setIsToolTipOpen={setIsToolTipOpen}
+          iconItem={props.iconItem}
+        />
+      </Tooltip.Trigger>
+      <Portal>
+        <Tooltip.Positioner>
+          <Tooltip.Content>
+            <Tooltip.Arrow>
+              <Tooltip.ArrowTip />
+            </Tooltip.Arrow>
+            <SkillTooltip {...props.iconItem} />
+          </Tooltip.Content>
+        </Tooltip.Positioner>
+      </Portal>
+    </Tooltip.Root>
   );
 }
 

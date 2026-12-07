@@ -1,5 +1,4 @@
-import { Box, Grid, GridItem, Link, Text } from "@chakra-ui/react";
-import { Image } from "@chakra-ui/image";
+import { Box, Grid, GridItem, Image, Link, Text } from "@chakra-ui/react";
 import { PageHeading } from "@components/components/pageHeadering";
 
 export const AboutPage = ({}) => {

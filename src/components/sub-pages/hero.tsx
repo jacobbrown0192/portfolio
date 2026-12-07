@@ -1,5 +1,4 @@
-import { Image } from "@chakra-ui/image";
-import { Box, Grid, GridItem, Heading, Text } from "@chakra-ui/react";
+import { Box, Grid, GridItem, Heading, Image, Text } from "@chakra-ui/react";
 
 export const HeroPage = ({}) => {
   return (

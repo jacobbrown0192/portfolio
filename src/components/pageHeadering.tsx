@@ -1,9 +1,9 @@
-import { Divider, Flex, Heading } from "@chakra-ui/react";
+import { Flex, Heading, Separator } from "@chakra-ui/react";
 
 export const PageHeading = ({ title }: { title: string }) => {
   return (
     <Flex justifyContent="center" py="2rem">
-      <Divider
+      <Separator
         orientation={"horizontal"}
         variant={"pageHeading"}
         width="4rem"
@@ -11,7 +11,7 @@ export const PageHeading = ({ title }: { title: string }) => {
       <Heading fontSize="5" width="fit-content" px="1rem">
         {title.toUpperCase()}
       </Heading>
-      <Divider
+      <Separator
         orientation={"horizontal"}
         variant={"pageHeading"}
         width="4rem"

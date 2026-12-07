@@ -1,17 +1,13 @@
 import {
   Accordion,
-  AccordionButton,
-  AccordionIcon,
-  AccordionItem,
-  AccordionPanel,
-  AccordionProps,
+  AccordionRootProps,
   Box,
   Flex,
+  Image,
   Link,
   Text,
 } from "@chakra-ui/react";
 import { ProjectIconList } from "@components/components/projectIconList";
-import { Image } from "@chakra-ui/image";
 import { Icon } from "@iconify/react";
 
 export interface WorkExperienceData {
@@ -34,10 +30,11 @@ const WorkExperienceAccordionItem = ({
   endYear,
   description,
   technologies,
-}: WorkExperienceData) => {
+  value,
+}: WorkExperienceData & { value: string }) => {
   return (
-    <AccordionItem>
-      <AccordionButton h={{ base: "auto", sm: "64px", md: "auto" }}>
+    <Accordion.Item value={value}>
+      <Accordion.ItemTrigger h={{ base: "auto", sm: "64px", md: "auto" }}>
         <Text flex="3" textAlign="left" pr={4}>
           {title} @ {company}
         </Text>
@@ -49,50 +46,58 @@ const WorkExperienceAccordionItem = ({
         >
           {startYear} - {endYear}
         </Text>
-        <AccordionIcon />
-      </AccordionButton>
-      <AccordionPanel
-        display="grid"
-        gridTemplateColumns={{ base: "1fr", md: "3fr 1fr" }}
-        minH={"175px"}
-      >
-        <Flex flexDirection={"column"}>
-          <Link wordBreak={"break-word"} href={companyUrl} isExternal>
-            <Flex alignItems={"center"} fontWeight={"semibold"} pb={2}>
-              <Box pr={2}>
-                <Icon icon={"tabler:external-link"} />
-              </Box>
-              {companyUrl}
-            </Flex>
-          </Link>
-          <Box fontSize={2} pb={4}>
-            {description}
-          </Box>
-          <Box mt={"auto"}>
-            <ProjectIconList iconList={technologies} />
-          </Box>
-        </Flex>
-        <Box
-          order={{ base: -1, md: 0 }}
-          alignSelf={"center"}
-          borderRadius={"full"}
-          py={{ base: 2, md: 0 }}
+        <Accordion.ItemIndicator />
+      </Accordion.ItemTrigger>
+      <Accordion.ItemContent>
+        <Accordion.ItemBody
+          display="grid"
+          gridTemplateColumns={{ base: "1fr", md: "3fr 1fr" }}
+          minH={"175px"}
         >
-          <Image
-            m={"auto"}
-            width="100px"
-            src={companyLogo}
-            alt={company}
+          <Flex flexDirection={"column"}>
+            <Link
+              wordBreak={"break-word"}
+              href={companyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Flex alignItems={"center"} fontWeight={"semibold"} pb={2}>
+                <Box pr={2}>
+                  <Icon icon={"tabler:external-link"} />
+                </Box>
+                {companyUrl}
+              </Flex>
+            </Link>
+            <Box fontSize={"2"} pb={4}>
+              {description}
+            </Box>
+            <Box mt={"auto"}>
+              <ProjectIconList iconList={technologies} />
+            </Box>
+          </Flex>
+          <Box
+            order={{ base: -1, md: 0 }}
+            alignSelf={"center"}
             borderRadius={"full"}
-            bg={"white"}
-          />
-        </Box>
-      </AccordionPanel>
-    </AccordionItem>
+            py={{ base: 2, md: 0 }}
+          >
+            <Image
+              m={"auto"}
+              width="100px"
+              src={companyLogo}
+              alt={company}
+              borderRadius={"full"}
+              bg={"white"}
+            />
+          </Box>
+        </Accordion.ItemBody>
+      </Accordion.ItemContent>
+    </Accordion.Item>
   );
 };
 
-interface WorkExperienceAccordionProps extends AccordionProps {
+interface WorkExperienceAccordionProps
+  extends Omit<AccordionRootProps, "children"> {
   workExperienceList: WorkExperienceData[];
 }
 
@@ -101,10 +106,14 @@ export const WorkExperienceAccordion = ({
   ...props
 }: WorkExperienceAccordionProps) => {
   return (
-    <Accordion variant={"experience"} allowMultiple {...props}>
+    <Accordion.Root variant={"experience"} multiple {...props}>
       {workExperienceList.map((workExperience, index) => (
-        <WorkExperienceAccordionItem {...workExperience} key={index} />
+        <WorkExperienceAccordionItem
+          {...workExperience}
+          value={String(index)}
+          key={index}
+        />
       ))}
-    </Accordion>
+    </Accordion.Root>
   );
 };
